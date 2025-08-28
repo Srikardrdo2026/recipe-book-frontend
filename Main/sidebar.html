@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidebar - Dish Delight</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 250px;
+            height: 100%;
+            position: fixed;
+            left: -250px;
+            top: 0;
+            background-color: #2c3e50;
+            color: white;
+            padding-top: 20px;
+            transition: 0.3s;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid white;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .sidebar ul li a {
+            text-decoration: none;
+            color: white;
+            display: block;
+            font-size: 18px;
+        }
+
+        .sidebar ul li:hover {
+            background-color: #34495e;
+        }
+
+        /* Menu Button */
+        #menu-btn {
+            font-size: 30px;
+            cursor: pointer;
+            padding: 15px;
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 5px;
+        }
+
+        /* Close Button */
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 25px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: white;
+        }
+
+        /* Logout Button */
+        #logout {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        #logout:hover {
+            background-color: darkred;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Menu Button -->
+    <div id="menu-btn">&#9776;</div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <button class="close-btn" onclick="toggleSidebar()">×</button>
+
+        <div class="sidebar-header">
+            <img src="../Images/user.png" alt="Profile Photo" class="profile-pic">
+            <p id="username">User Name</p>
+        </div>
+
+        <ul>
+            <li><a href="Profile.html">Profile</a></li>
+            <li><a href="History.html">History</a></li>
+            <li><a href="Favorites.html">Favorites</a></li>
+            <li><a href="Settings.html">Settings</a></li>
+            <li><a href="Feedback.html">Feedback</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+            <li><a href="#">Social Media</a></li>
+        </ul>
+
+        <button id="logout">Logout</button>
+    </div>
+
+    <script>
+        // Sidebar Toggle
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("active");
+        }
+
+        document.getElementById("menu-btn").addEventListener("click", toggleSidebar);
+
+        // Fetch user details dynamically (Assuming details are stored in localStorage)
+        document.addEventListener("DOMContentLoaded", function () {
+            const userData = JSON.parse(localStorage.getItem("user")) || { name: "User Name" };
+            document.getElementById("username").textContent = userData.name;
+        });
+
+        // Logout Functionality
+        document.getElementById("logout").addEventListener("click", function () {
+            if (confirm("Are you sure you want to logout?")) {
+                localStorage.removeItem("user");
+                window.location.href = "Login.html";
+            }
+        });
+    </script>
+
+</body>
+</html>

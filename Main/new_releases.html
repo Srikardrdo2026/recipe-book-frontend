@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Releases - Dish Delight</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1b6453;
+            padding: 15px;
+            color: #f5e6c8;
+            text-align: center;
+            position: relative;
+            font-size: 24px;
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        #menu-btn {
+            position: absolute;
+            left: 15px;
+            font-size: 30px;
+            cursor: pointer;
+            background: none;
+            color: white;
+            border: none;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100%;
+            position: fixed;
+            left: -250px;
+            top: 0;
+            background-color: #2c3e50;
+            color: white;
+            padding-top: 20px;
+            transition: 0.3s;
+            font-size: 20px;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: white;
+            display: block;
+            padding: 15px;
+            font-size: 22px;
+            text-align: center;
+        }
+
+        .sidebar a:hover {
+            background-color: #34495e;
+        }
+
+        .close-btn {
+            display: block;
+            text-align: right;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 30px;
+            color: white;
+        }
+
+        .search-bar {
+            margin-bottom: 20px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px;
+            font-size: 18px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .content-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            font-size: 22px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <button id="menu-btn">&#9776;</button>
+        <h1>New Releases</h1>
+    </header>
+
+    <div id="sidebar" class="sidebar">
+        <span class="close-btn" onclick="toggleSidebar()">&times;</span>
+        <a href="../Main/Profile.html">Profile</a>
+        <a href="../Main/Home.html">Home</a>
+        <a href="../Main/History.html">History</a>
+        <a href="../Main/Favorites.html">Favorites</a>
+        <a href="../Main/Settings.html">Settings</a>
+        <a href="Feedback.html">Feedback &amp; Contact</a>
+    </div>
+
+    <main>
+        <div class="search-bar">
+            <input type="text" id="search" placeholder="Search videos...">
+        </div>
+
+        <div class="content-section" id="uploads-list">
+            <h3>Uploaded Videos</h3>
+            <div id="video-container"></div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById("menu-btn").addEventListener("click", function () {
+            toggleSidebar();
+        });
+
+        function toggleSidebar() {
+            var sidebar = document.getElementById("sidebar");
+            if (sidebar.style.left === "0px") {
+                sidebar.style.left = "-250px";
+            } else {
+                sidebar.style.left = "0px";
+            }
+        }
+
+        function loadVideos() {
+            const videos = JSON.parse(localStorage.getItem("uploads")) || [];
+            const container = document.getElementById("video-container");
+            container.innerHTML = videos.length ? videos.map(video => `<p>${video}</p>`).join('') : "<p>No uploads available</p>";
+        }
+
+        document.getElementById("search").addEventListener("input", function () {
+            const query = this.value.toLowerCase();
+            const videos = document.querySelectorAll("#video-container p");
+            videos.forEach(video => {
+                video.style.display = video.textContent.toLowerCase().includes(query) ? "block" : "none";
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", loadVideos);
+    </script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dish Delight - Home</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        body, h1, h2, p, ul, li, a {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        /* Header with Logo */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1b6453;
+            color: #f5e6c8;
+            padding: 15px 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        /* Applying Fancy Font */
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            left: -250px;
+            top: 0;
+            width: 250px;
+            height: 100%;
+            background: #222;
+            color: white;
+            transition: 0.3s;
+            padding-top: 20px;
+        }
+        
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+        }
+
+        .sidebar-menu li {
+            padding: 10px 20px;
+        }
+
+        .sidebar-menu li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            font-size: 18px;
+        }
+
+        .sidebar-menu li a:hover {
+            background: #444;
+        }
+        .close-btn {
+            display: block;
+            text-align: right;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        /* Navigation */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li {
+            display: inline;
+        }
+
+        nav ul li a {
+            color: #f5f5f5;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+        }
+
+        /* Main Content */
+        .content-container {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        .specials, .top-searches {
+            width: 48%;
+            background: #f5e6c8;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #1E3D36;
+            border-bottom: 2px solid #1b6453;
+            padding-bottom: 5px;
+            font-size: 26px;
+        }
+
+        .special-item, .search-item {
+            background: #8caaa3;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <span class="close-btn" id="close-sidebar">&times;</span>
+        <ul class="sidebar-menu">
+            <li><a href="../Main/Profile.html">Profile</a></li>
+            <li><a href="../Main/History.html">History</a></li>
+            <li><a href="../Main/Favorites.html">Favorites</a></li>
+            <li><a href="../Main/Settings.html">Settings</a></li>
+            <li><a href="../Main/Feedback.html">Feedback &amp; Contact</a></li>
+            <li><a href="../Main/Logout.html">Logout</a></li>
+        </ul>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.getElementById("logo-container").addEventListener("click", function () {
+                document.getElementById("sidebar").classList.add("active");
+            });
+
+            document.getElementById("close-sidebar").addEventListener("click", function () {
+                document.getElementById("sidebar").classList.remove("active");
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const specials = ["Pasta Primavera", "Grilled Salmon", "Garlic Shrimp"];
+            const topSearches = ["Margherita Pizza", "Pesto Pasta", "Alfredo Pasta"];
+            
+            const specialsList = document.getElementById("specials-list");
+            const searchesList = document.getElementById("searches-list");
+
+            specials.forEach(special => {
+                let item = document.createElement("div");
+                item.className = "special-item";
+                item.textContent = special;
+                item.onclick = () => window.location.href = "todays_specials.html";
+                specialsList.appendChild(item);
+            });
+
+            topSearches.forEach(search => {
+                let item = document.createElement("div");
+                item.className = "search-item";
+                item.textContent = search;
+                item.onclick = () => window.location.href = "top_searches.html";
+                searchesList.appendChild(item);
+            });
+        });
+    </script>
+
+    <header>
+        <div class="logo-container" id="logo-container">
+            <img src="../Images/logo.png" alt="Dish Delight Logo" class="logo" id="logo">
+            <h1>Dish Delight</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../Main/Videos.html">Videos</a></li>
+                <li><a href="../Main/new_releases.html">New Releases</a></li>
+                <li><a href="../Main/my_cookings.html">My Cookings</a></li>
+                <li><a href="../Main/top_searches.html">Top Searches</a></li>
+                <li><a href="../Main/todays_specials.html">Today's Specials</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="content-container">
+            <section class="specials">
+                <h2>Today's Specials</h2>
+                <div class="specials-list" id="specials-list"></div>
+            </section>
+
+            <section class="top-searches">
+                <h2>Top Searches</h2>
+                <div class="searches-list" id="searches-list"></div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

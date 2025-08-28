@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videos - Dish Delight</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            background-color: #1b6453;
+            color: #f5e6c8;
+            padding: 15px 20px;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1000;
+            font-family: 'Dancing Script', cursive;
+            font-size: 22px;
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        #search-bar {
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+            width: 200px;
+        }
+
+        .header-title {
+            flex: 1;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .menu-icon {
+            cursor: pointer;
+        }
+
+        .menu-icon img {
+            width: 30px;
+            height: 30px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: -250px;
+            top: 0;
+            width: 250px;
+            height: 100%;
+            background-color: #333;
+            padding-top: 20px;
+            transition: 0.3s;
+            color: white;
+            z-index: 1100;
+            overflow-y: auto;
+        }
+        .sidebar a {
+            display: block;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+            font-family: 'Dancing Script', cursive;
+            font-size: 20px;
+        }
+        .sidebar a:hover {
+            background-color: #575757;
+        }
+        .close-btn {
+            display: block;
+            text-align: right;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 24px;
+        }
+        
+        .show-sidebar {
+            left: 0;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        /* Video Section */
+        .video-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .video-item {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .video-item iframe {
+            width: 100%;
+            height: 200px;
+        }
+
+        .video-item a {
+            display: block;
+            margin-top: 10px;
+            color: #1b6453;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .video-item a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="menu-icon" id="menu-button">
+            &#9776;
+        </div>
+        <h1 class="header-title">Dish Delight - Recipe Videos</h1>
+        <input type="text" id="search-bar" placeholder="Search videos...">
+    </header>
+
+    <div class="sidebar" id="sidebar">
+        <span class="close-btn" onclick="toggleSidebar()">&times;</span>
+        <a href="../Main/Profile.html">Profile</a>
+        <a href="../Main/Home.html">Home</a>
+        <a href="../Main/History.html">History</a>
+        <a href="../Main/Favorites.html">Favorites</a>
+        <a href="../Main/Settings.html">Settings</a>
+        <a href="Feedback.html">Feedback &amp; Contact</a>
+    </div>
+
+    <main>
+        <h2>Community Videos</h2>
+        <div class="video-container" id="video-container">
+            <!-- Dynamic YouTube & User Videos will be loaded here -->
+        </div>
+    </main>
+
+    <script>
+        function toggleSidebar() {
+            var sidebar = document.getElementById("sidebar");
+            if (sidebar.style.left === "0px") {
+                sidebar.style.left = "-250px";
+            } else {
+                sidebar.style.left = "0px";
+            }
+        }
+    
+        document.addEventListener("DOMContentLoaded", () => {
+            const videoContainer = document.getElementById("video-container");
+            const searchBar = document.getElementById("search-bar");
+            const sidebar = document.getElementById("sidebar");
+            const menuButton = document.getElementById("menu-button");
+    
+            const videos = [
+                { url: "https://www.youtube.com/watch?v=N5jowsuTcok", embed: "https://www.youtube.com/watch?v=N5jowsuTcok", title: "Spaghetti Recipe" },
+                { url: "https://www.youtube.com/watch?v=zVYa0abkdkE", embed: "https://www.youtube.com/watch?v=zVYa0abkdkE", title: "Authentic Chicken Curry" },
+                { url: "https://www.youtube.com/watch?v=zsig3vgWb8E", embed: "https://www.youtube.com/embed/zsig3vgWb8E", title: "Chocolate Cake Recipe" },
+                { url: "https://www.youtube.com/watch?v=J_30KGS6gKE", embed: "https://www.youtube.com/watch?v=9zCVCL4V8JQ", title: "Fluffy Pancakes" },
+                { url: "https://www.youtube.com/watch?v=mT-z-bzoymM", embed: "https://www.youtube.com/embed/mT-z-bzoymM", title: "Homemade Pizza" },
+                { url: "https://www.youtube.com/watch?v=UIXpVhU92iI", embed: "https://www.youtube.com/embed/UIXpVhU92iI", title: "Vegan Smoothie Bowl" },
+                { url: "https://www.youtube.com/watch?v=9Wg6w6KJHwA", embed: "https://www.youtube.com/embed/9Wg6w6KJHwA", title: "Grilled Salmon" },
+                { url: "https://www.youtube.com/watch?v=XWpYdKQw8PY", embed: "https://www.youtube.com/embed/XWpYdKQw8PY", title: "Classic Tiramisu" },
+                { url: "https://www.youtube.com/watch?v=4aZr5hZXP_s", embed: "https://www.youtube.com/embed/4aZr5hZXP_s", title: "Breakfast Burrito" },
+                { url: "https://www.youtube.com/watch?v=QXwWwzviH8Q", embed: "https://www.youtube.com/embed/QXwWwzviH8Q", title: "BBQ Chicken Wings" }
+            ];
+    
+            function displayVideos(filteredVideos) {
+                videoContainer.innerHTML = "";
+                filteredVideos.forEach(video => {
+                    let videoItem = document.createElement("div");
+                    videoItem.classList.add("video-item");
+    
+                    let iframe = document.createElement("iframe");
+                    iframe.src = video.embed;
+                    iframe.title = video.title;
+                    iframe.setAttribute("allowfullscreen", "");
+    
+                    let title = document.createElement("a");
+                    title.textContent = video.title;
+                    title.href = video.url;
+                    title.target = "_blank";
+    
+                    videoItem.appendChild(iframe);
+                    videoItem.appendChild(title);
+                    videoContainer.appendChild(videoItem);
+                });
+            }
+    
+            searchBar.addEventListener("input", () => {
+                const query = searchBar.value.toLowerCase();
+                const filteredVideos = videos.filter(video => video.title.toLowerCase().includes(query));
+                displayVideos(filteredVideos);
+            });
+    
+            menuButton.addEventListener("click", () => sidebar.classList.add("show-sidebar"));
+    
+            displayVideos(videos);
+        });
+    </script>
+</body>
+</html>

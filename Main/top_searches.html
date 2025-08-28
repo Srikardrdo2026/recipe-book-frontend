@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Searches - Recipe Book</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+        }
+        .header {
+            background-color: #1b6453;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            font-size: 30px;
+            font-weight: bold;
+            position: relative;
+            font-family: 'Dancing Script', cursive;
+        }
+        .search-box {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .search-box input {
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 18px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .dish {
+            background: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            cursor: pointer;
+            font-size: 22px;
+        }
+        .dish img {
+            width: 100%;
+            border-radius: 5px;
+            height: 200px;
+            object-fit: cover;
+        }
+        .dish h3 {
+            margin: 10px 0;
+            font-size: 20px;
+        }
+        .sidebar {
+            position: fixed;
+            left: -250px;
+            top: 0;
+            width: 250px;
+            height: 100%;
+            background-color: #333;
+            padding-top: 20px;
+            transition: 0.3s;
+            color: white;
+        }
+        .sidebar a {
+            display: block;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+        }
+        .sidebar a:hover {
+            background-color: #575757;
+        }
+        .menu-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 30px;
+            cursor: pointer;
+            color: white;
+        }
+        .close-btn {
+            display: block;
+            text-align: right;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 24px;
+        }
+    </style>
+    <script>
+        function toggleSidebar() {
+            var sidebar = document.getElementById("sidebar");
+            if (sidebar.style.left === "0px") {
+                sidebar.style.left = "-250px";
+            } else {
+                sidebar.style.left = "0px";
+            }
+        }
+        function searchRecipes() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let dishes = document.querySelectorAll(".dish");
+            
+            dishes.forEach(dish => {
+                let title = dish.querySelector("h3").innerText.toLowerCase();
+                if (title.includes(input)) {
+                    dish.style.display = "block";
+                } else {
+                    dish.style.display = "none";
+                }
+            });
+        }
+    </script>
+</head>
+<body>
+    <div class="header">
+        <span class="menu-btn" onclick="toggleSidebar()">&#9776;</span>
+        Top Searches
+        <div class="search-box">
+            <input type="text" id="searchInput" onkeyup="searchRecipes()" placeholder="Search recipes...">
+        </div>
+    </div>
+    <div id="sidebar" class="sidebar">
+        <span class="close-btn" onclick="toggleSidebar()">&times;</span>
+        <a href="../Main/Profile.html">Profile</a>
+        <a href="../Main/Home.html">Home</a>
+        <a href="../Main/History.html">History</a>
+        <a href="../Main/Favorites.html">Favorites</a>
+        <a href="../Main/Settings.html">Settings</a>
+        <a href="Feedback.html">Feedback &amp; Contact</a>
+    </div>
+    <div class="container">
+        <div class="grid">
+            <script>
+                const dishes = [
+                    { name: "Homemade Pasta", img: "../Images/Homemade Pasta.jpg" },
+                    { name: "Pappardelle", img: "../Images/Pappardelle.jpg" },
+                    { name: "Bruschetta", img: "../Images/Bruschetta.jpg" },
+                    { name: "Cavatelli", img: "../Images/Cavatelli.jpg" },
+                    { name: "Pizza Dough", img: "../Images/Pizza Dough.jpg" },
+                    { name: "Pesto", img: "../Images/Pesto.jpg" },
+                    { name: "Garlic Shrimp", img: "../Images/Garlic Shrimp.jpg" },
+                    { name: "Margherita Pizza", img: "../Images/Margherita Pizza.jpg" },
+                    { name: "Alfredo Pasta", img: "../Images/Alfredo Pasta.jpg" },
+                    { name: "Grilled Salmon", img: "../Images/Grilled Salmon.jpg" }
+                ];                
+                dishes.forEach((dish, index) => {
+                    document.write(`
+                        <div class="dish">
+                            <img src="${dish.img}" alt="${dish.name}">
+                            <h3>${dish.name}</h3>
+                        </div>
+                    `);
+                });
+            </script>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Dish Delight</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #1b6453;
+            padding: 15px;
+            color: white;
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100%;
+            position: fixed;
+            left: -250px;
+            top: 0;
+            background-color: #2c3e50;
+            color: white;
+            padding-top: 20px;
+            transition: 0.3s;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar ul li {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .sidebar ul li a {
+            text-decoration: none;
+            color: white;
+            display: block;
+            font-size: 18px;
+        }
+
+        .sidebar ul li:hover {
+            background-color: #34495e;
+        }
+
+        #menu-btn {
+            font-size: 30px;
+            cursor: pointer;
+            padding: 10px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .settings-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <button id="menu-btn">&#9776;</button>
+        <h1>Settings</h1>
+    </header>
+
+    <div id="sidebar" class="sidebar">
+        <ul>
+            <li><a href="../Main/Profile.html">Profile</a></li>
+            <li><a href="../Main/Home.html">Home</a></li>
+            <li><a href="../Main/History.html">History</a></li>
+            <li><a href="../Main/Favorites.html">Favorites</a></li>
+            <li><a href="../Main/Settings.html">Settings</a></li>
+            <li><a href="Feedback.html">Feedback &amp; Contact</a></li>
+        </ul>
+    </div>
+
+    <main>
+        <div class="settings-section">
+            <h3>Profile Information</h3>
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+            
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email">
+        </div>
+
+        <div class="settings-section">
+            <h3>Change Password</h3>
+            <label for="current-password">Current Password</label>
+            <input type="password" id="current-password" placeholder="Enter current password">
+            
+            <label for="new-password">New Password</label>
+            <input type="password" id="new-password" placeholder="Enter new password">
+            
+            <label for="confirm-password">Confirm Password</label>
+            <input type="password" id="confirm-password" placeholder="Confirm new password">
+        </div>
+
+        <div class="settings-section">
+            <h3>Notification Settings</h3>
+            <label for="notifications">Receive Notifications</label>
+            <select id="notifications">
+                <option value="enabled">Enabled</option>
+                <option value="disabled">Disabled</option>
+            </select>
+        </div>
+
+        <div class="settings-section">
+            <h3>Language Settings</h3>
+            <label for="language">Select Language</label>
+            <select id="language">
+                <option value="english">English</option>
+                <option value="spanish">Spanish</option>
+                <option value="french">French</option>
+                <option value="german">German</option>
+                <option value="chinese">Chinese</option>
+            </select>
+        </div>
+
+        <button>Save Changes</button>
+    </main>
+
+    <script>
+        document.getElementById("menu-btn").addEventListener("click", function () {
+            document.getElementById("sidebar").classList.toggle("active");
+        });
+    </script>
+</body>
+</html>

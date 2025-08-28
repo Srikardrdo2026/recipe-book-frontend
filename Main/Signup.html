@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Dish Delight</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #e2e2e2;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .signup-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .input-group label {
+            background-color: #9eb0c9;
+            color: rgb(31, 30, 30);
+            padding: 10px;
+            width: 120px;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 5px 0 0 5px;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-left: none;
+            border-radius: 0 5px 5px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #1b6453;
+            color: #f5e6c8;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            background-color: #1b6453;
+        }
+
+        p {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        p a {
+            color: #1b6453;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        h2, h3 {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        #password-error,
+        #confirm-password-error {
+            color: red;
+            display: none;
+        }
+
+        .hidden-error {
+            color: red;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <h2>Dish Delight</h2>
+        <h3>Sign Up</h3>
+        <form id="signup-form">
+            <div class="input-group">
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name" name="first-name" placeholder="First Name" required pattern="[A-Za-z]+" title="Only alphabets allowed">
+            </div>
+            
+            <div class="input-group">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" name="last-name" placeholder="Last Name" required pattern="[A-Za-z]+" title="Only alphabets allowed">
+            </div>
+            
+            <div class="input-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Email" required>
+            </div>
+
+            <div class="input-group">
+                <label for="mobile">Mobile Number</label>
+                <input type="tel" id="mobile" name="mobile" placeholder="Mobile Number" required pattern="[0-9]{10}" title="Enter a 10-digit mobile number">
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Password" required minlength="6" title="Password must be at least 6 characters long">
+            </div>
+            <div class="input-group">
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm Password" required>
+            </div>
+            <p id="confirm-password-error" class="hidden-error">Passwords do not match!</p>
+            
+            <button type="submit">Sign Up</button>
+        </form>
+        <p>Already have an account? <a href="../Main/Login.html">Login</a></p>
+    </div>
+
+    <script>
+        document.getElementById("signup-form").addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const firstName = document.getElementById("first-name").value.trim();
+            const lastName = document.getElementById("last-name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const mobile = document.getElementById("mobile").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirm-password").value;
+
+            const nameRegex = /^[A-Za-z]+$/;
+            if (!nameRegex.test(firstName) || !nameRegex.test(lastName)) {
+                alert("First Name and Last Name should contain only alphabets.");
+                return;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert("Please enter a valid email address.");
+                return;
+            }
+
+            if (!/^\d{10}$/.test(mobile)) {
+                alert("Enter a valid 10-digit mobile number.");
+                return;
+            }
+
+            if (password.length < 6) {
+                alert("Password must be at least 6 characters long.");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                document.getElementById("confirm-password-error").style.display = "block";
+                return;
+            } else {
+                document.getElementById("confirm-password-error").style.display = "none";
+            }
+
+            const userData = {
+                firstName,
+                lastName,
+                email,
+                mobile,
+                password,
+                history: [],
+                favorites: [],
+                uploads: []
+            };
+
+            localStorage.setItem("user", JSON.stringify(userData));
+
+            alert(`Welcome, ${firstName}! Your account has been created.`);
+            window.location.href = "../Main/Home.html";
+        });
+    </script>
+</body>
+</html>

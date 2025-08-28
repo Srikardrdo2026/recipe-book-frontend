@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Dish Delight</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9; /* Added background color for better contrast */
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1b6453;
+            padding: 15px;
+            color: white;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Added shadow for header */
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        #menu-btn {
+            font-size: 30px;
+            cursor: pointer;
+            padding: 10px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            position: absolute;
+            left: 20px;
+            transition: background 0.3s; /* Added hover transition */
+        }
+
+        #menu-btn:hover {
+            background: #34495e; /* Hover effect for menu button */
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: -250px;
+            top: 0;
+            width: 250px;
+            height: 100%;
+            background-color: #2c3e50;
+            padding-top: 20px;
+            transition: 0.3s;
+            color: white;
+        }
+        .sidebar.active {
+            left: 0;
+        }
+        .sidebar a {
+            display: block;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 22px;
+        }
+        .sidebar a:hover {
+            background-color: #34495e;
+        }
+        .menu-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 30px;
+            cursor: pointer;
+            color: white;
+        }
+        .close-btn {
+            display: block;
+            text-align: right;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 30px;
+        }
+
+        .content-wrapper {
+            display: flex;
+            justify-content: center; /* Center elements horizontally */
+            gap: 400px
+        }
+
+        .profile-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            width: 200%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .profile-section label {
+            margin-top: 20px;
+            font-weight: 500; /* Added font weight for labels */
+        }
+
+        .profile-section input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            transition: border-color 0.3s; /* Added focus transition */
+        }
+
+        .profile-section input:focus {
+            border-color: #1b6453; /* Focus effect for input fields */
+            outline: none;
+        }
+
+        .side-content {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            flex: 1;
+        }
+
+        .content-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <span class="menu-btn" onclick="toggleSidebar()">☰</span>
+        <h1>Profile</h1>
+    </header>
+
+    <div id="sidebar" class="sidebar">
+        <span class="close-btn" onclick="toggleSidebar()">&times;</span>
+        <a href="../Main/Profile.html">Profile</a>
+        <a href="../Main/Home.html">Home</a>
+        <a href="../Main/History.html">History</a>
+        <a href="../Main/Favorites.html">Favorites</a>
+        <a href="../Main/Settings.html">Settings</a>
+        <a href="Feedback.html">Feedback &amp; Contact</a>
+    </div>
+
+    <main>
+        <div class="content-wrapper">
+            <div>
+                <div class="profile-section">
+                    <h3>Profile Information</h3>
+                    <label for="name">Name</label>
+                    <input type="text" id="name" readonly>
+                    
+                    <label for="email">Email</label>
+                    <input type="email" id="email" readonly>
+                </div>
+
+                <div class="profile-section">
+                    <h3>Change Password</h3>
+                    <label for="current-password">Current Password</label>
+                    <input type="password" id="current-password" placeholder="Enter current password">
+                    
+                    <label for="new-password">New Password</label>
+                    <input type="password" id="new-password" placeholder="Enter new password">
+                    
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" placeholder="Confirm new password">
+                </div>
+            </div>
+            <div class="side-content">
+                <div class="content-section">
+                    <h3>Uploads</h3>
+                    <div id="uploads-list"></div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Favorites</h3>
+                    <div id="favorites-list"></div>
+                </div>
+
+                <div class="content-section">
+                    <h3>History</h3>
+                    <div id="history-list"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById("menu-btn").addEventListener("click", toggleSidebar);
+        document.getElementById("close-sidebar").addEventListener("click", toggleSidebar);
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const userData = JSON.parse(localStorage.getItem("user")) || {};
+            document.getElementById("name").value = userData.name || "";
+            document.getElementById("email").value = userData.email || "";
+
+            function loadData(section, key) {
+                const dataList = JSON.parse(localStorage.getItem(key)) || [];
+                const sectionContainer = document.getElementById(section);
+                sectionContainer.innerHTML = dataList.length
+                    ? dataList.map(item => `<p>${item}</p>`).join('')
+                    : "<p>No data available</p>";
+            }
+
+            loadData("uploads-list", "uploads");
+            loadData("favorites-list", "favorites");
+            loadData("history-list", "history");
+        });
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById("sidebar");
+            sidebar.classList.toggle("active");
+        }
+    </script>
+</body>
+</html>

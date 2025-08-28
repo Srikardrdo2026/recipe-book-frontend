@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Specials - Recipe Book</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+        }
+        .header {
+            background-color: #1b6453;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            position: relative;
+            font-family: 'Dancing Script', cursive;
+        }
+        .search-box {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        .search-box input {
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-family: 'Dancing Script', cursive;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            gap: 15px;
+        }
+        .dish {
+            background: #fff;
+            padding: 20px; /* Increased padding for better spacing */
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        .dish img {
+            width: 100%;
+            border-radius: 5px;
+            height: 200px;
+            object-fit: cover;
+        }
+        .dish h3 {
+            margin: 10px 0;
+            font-size: 22px;
+        }
+        .recipe-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            width: 50%;
+            text-align: center;
+        }
+        .close-btn {
+            display: block;
+            text-align: right;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 30px;
+            color: white;
+        }
+        .sidebar {
+            position: fixed;
+            left: -250px;
+            top: 0;
+            width: 250px;
+            height: 100%;
+            background-color: #2c3e50;
+            padding-top: 20px;
+            transition: 0.3s;
+            color: white;
+        }
+        .sidebar a {
+            display: block;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 22px;
+        }
+        .sidebar a:hover {
+            background-color: #34495e;
+        }
+        .menu-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 30px;
+            cursor: pointer;
+            color: white;
+        }
+    </style>
+    <script>
+        function toggleSidebar() {
+            var sidebar = document.getElementById("sidebar");
+            if (sidebar.style.left === "0px") {
+                sidebar.style.left = "-250px";
+            } else {
+                sidebar.style.left = "0px";
+            }
+        }
+        function loadSpecials() {
+            const specials = {
+                "Sunday": [
+                    { name: "Pancakes", img: "../Images/Pancakes.jpg", recipe: "Mix flour, eggs, milk, and sugar. Cook on a skillet until golden brown." },
+                    { name: "French Toast", img: "../Images/FrenchToast.jpg", recipe: "Dip bread in egg and milk mixture. Fry until golden brown." },
+                    { name: "Omelette", img: "../Images/Omelette.jpg", recipe: "Beat eggs, cook in a pan, add veggies and cheese." },
+                    { name: "Apple Pie", img: "../Images/ApplePie.jpg",recipe: "Mix apples, sugar, and cinnamon. Place in a pie crust, cover with another crust, and bake at 375°F (190°C) for 45-50 minutes until golden brown." },
+                    { name: "Caesar Salad", img: "../Images/CaesarSalad.jpg",recipe: "Toss romaine lettuce with Caesar dressing, croutons, and grated Parmesan cheese. Optionally, add grilled chicken for extra flavor." }
+                ],
+                "Monday": [
+                    { name: "Vegetable Stir Fry", img: "../Images/VegetableStirFry.jpg", recipe: "Sauté mixed vegetables like bell peppers, broccoli, and carrots in sesame oil with soy sauce, garlic, and ginger. Serve hot over rice or noodles." },
+                    { name: "Tomato Soup", img: "../Images/TomatoSoup.jpg", recipe: "Cook tomatoes with garlic, onions, and basil in vegetable broth. Blend until smooth, then serve with cream and croutons." },
+                    { name: "Garlic Bread", img: "../Images/GarlicBread.jpg", recipe: "Mix butter, garlic, and parsley. Spread on sliced bread and bake until golden brown." },
+                    { name: "Lasagna", img: "../Images/Lasagna.jpg", recipe: "Layer pasta, ricotta cheese, marinara sauce, and ground beef. Bake until bubbly and golden." },
+                    { name: "Stuffed Peppers", img: "../Images/StuffedPeppers.jpg", recipe: "Fill bell peppers with a mixture of rice, ground beef, tomatoes, and seasonings. Bake until tender." }
+                ],
+                "Tuesday": [
+                    { name: "Beef Tacos", img: "../Images/BeefTacos.jpg", recipe: "Cook ground beef with taco seasoning. Serve in tortillas with lettuce, cheese, and salsa." },
+                    { name: "Stuffed Bell Peppers", img: "../Images/StuffedBellPeppers.jpg", recipe: "Same as Monday’s Stuffed Peppers, filled with seasoned rice and meat mixture." },
+                    { name: "BBQ Ribs", img: "../Images/BBQRibs.jpg", recipe: "Season ribs with salt, pepper, and BBQ sauce. Bake or grill until tender." },
+                    { name: "Burrito Bowl", img: "../Images/BurritoBowl.jpg", recipe: "Layer rice, black beans, grilled chicken, salsa, avocado, and cheese in a bowl." },
+                    { name: "Chocolate Chip Cookies", img: "../Images/ChocolateChipCookies.jpg", recipe: "Mix flour, sugar, butter, eggs, and chocolate chips. Bake until golden brown." }
+                ],
+                "Wednesday": [
+                    { name: "Grilled Salmon", img: "../Images/GrilledSalmon.jpg", recipe: "Marinate salmon with lemon juice, garlic, and olive oil. Grill until flaky and serve with vegetables."},
+                    { name: "Greek Salad", img: "../Images/GreekSalad.jpg", recipe: "Mix cucumbers, tomatoes, onions, feta cheese, and olives. Dress with olive oil and oregano." },
+                    { name: "Lamb Chops", img: "../Images/LambChops.jpg", recipe: "Season lamb chops with rosemary and garlic. Grill or pan-sear until golden brown." },
+                    { name: "Mac and Cheese", img: "../Images/MacAndCheese.jpg", recipe: "Cook macaroni and mix with a creamy cheese sauce. Bake until bubbly." },
+                    { name: "Strawberry Cheesecake", img: "../Images/StrawberryCheesecake.jpg", recipe: "Blend cream cheese, sugar, and eggs for the filling. Bake on a graham cracker crust and top with fresh strawberries." }
+                ],
+                "Thursday": [
+                    { name: "Chicken Alfredo Pasta", img: "../Images/ChickenAlfredoPasta.jpg", recipe: "Cook pasta and mix with a creamy Alfredo sauce made of butter, garlic, cream, and parmesan cheese. Add grilled chicken on top." },
+                    { name: "Margherita Pizza", img: "../Images/MargheritaPizza.jpg", recipe: "Spread tomato sauce on pizza dough, top with mozzarella and basil, and bake until crispy." },
+                    { name: "Lemon Chicken", img: "../Images/LemonChicken.jpg", recipe: "Marinate chicken in lemon juice, garlic, and herbs. Bake or pan-fry until golden." },
+                    { name: "Tiramisu", img: "../Images/Tiramisu.jpg", recipe: "Layer coffee-soaked ladyfingers with mascarpone cheese and cocoa powder." },
+                    { name: "Garlic Butter Mushrooms", img: "../Images/GarlicButterMushrooms.jpg", recipe: "Sauté mushrooms in garlic butter with herbs until tender." }
+                ],
+                "Friday": [
+                    { name: "Garlic Butter Shrimp", img: "../Images/GarlicButterShrimp.jpg", recipe: "Sauté shrimp in butter, garlic, and lemon juice until pink and opaque. Garnish with parsley and serve hot." },
+                    { name: "Homemade Pesto", img: "../Images/HomemadePesto.jpg", recipe: "Blend fresh basil, garlic, pine nuts, Parmesan cheese, and olive oil until smooth. Use as a sauce or dip." },
+                    { name: "Fish and Chips", img: "../Images/FishAndChips.jpg", recipe: "Coat fish fillets in batter and deep fry until golden. Serve with crispy fries and tartar sauce." },
+                    { name: "Chocolate Mousse", img: "../Images/ChocolateMousse.jpg", recipe: "Melt chocolate and mix with whipped cream. Chill for a few hours before serving with a chocolate garnish." },
+                    { name: "Chicken Wings", img: "../Images/ChickenWings.jpg", recipe: "Marinate wings in spices, then bake or fry until crispy. Toss in hot sauce and serve with ranch or blue cheese dressing." }
+                ],
+                "Saturday": [
+                    { name: "Chocolate Lava Cake", img: "../Images/ChocolateLavaCake.jpg", recipe: "Mix melted chocolate, butter, sugar, eggs, and flour. Bake until the edges are firm but the center is gooey. Serve warm with ice cream." },
+                    { name: "Mango Smoothie", img: "../Images/MangoSmoothie.jpg", recipe: "Blend fresh mango chunks, yogurt, honey, and a splash of milk until smooth. Serve chilled with ice cubes." },
+                    { name: "French Onion Soup", img: "../Images/FrenchOnionSoup.jpg", recipe: "Sauté onions in butter until caramelized. Add beef broth, thyme, and white wine. Serve with toasted bread and melted cheese on top." },
+                    { name: "Sushi Rolls", img: "../Images/SushiRolls.jpg", recipe: "Spread sushi rice on nori, add fillings like fish and avocado, then roll tightly. Slice and serve with soy sauce and wasabi." },
+                    {  name: "Club Sandwich", img: "../Images/ClubSandwich.jpg", recipe: "Layer toasted bread with turkey, bacon, lettuce, tomato, and mayo. Cut into quarters and secure with toothpicks." }
+                ]
+            };
+            let today = new Date().toLocaleDateString('en-US', { weekday: 'long' });
+            let dishList = specials[today] || [];
+            let dishGrid = document.getElementById("dishGrid");
+            dishGrid.innerHTML = "";
+            dishList.forEach(dish => {
+                let dishDiv = document.createElement("div");
+                dishDiv.classList.add("dish");
+                dishDiv.innerHTML = `<img src="${dish.img}" alt="${dish.name}"><h3>${dish.name}</h3>`;
+                dishDiv.onclick = () => showRecipe(dish.name, dish.recipe);
+                dishGrid.appendChild(dishDiv);
+            });
+        }
+        function showRecipe(name, recipe) {
+            let modal = document.getElementById("recipeModal");
+            document.getElementById("recipeTitle").innerText = name;
+            document.getElementById("recipeContent").innerText = recipe;
+            modal.style.display = "block";
+        }
+        function closeRecipe() {
+            document.getElementById("recipeModal").style.display = "none";
+        }
+        window.onload = loadSpecials;
+    </script>
+</head>
+<body>
+    <div class="header">
+        <span class="menu-btn" onclick="toggleSidebar()">&#9776;</span>
+        Today's Specials
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search specials...">
+        </div>
+    </div>
+    <div id="sidebar" class="sidebar">
+        <span class="close-btn" onclick="toggleSidebar()">&times;</span>
+        <a href="../Main/Profile.html">Profile</a>
+        <a href="../Main/Home.html">Home</a>
+        <a href="../Main/History.html">History</a>
+        <a href="../Main/Favorites.html">Favorites</a>
+        <a href="../Main/Settings.html">Settings</a>
+        <a href="Feedback.html">Feedback &amp; Contact</a>
+    </div>
+    <div class="container">
+        <div class="grid" id="dishGrid"></div>
+    </div>
+    <div id="recipeModal" class="recipe-modal">
+        <span class="close-btn" onclick="closeRecipe()">&times;</span>
+        <h2 id="recipeTitle"></h2>
+        <p id="recipeContent"></p>
+    </div>
+</body>
+</html>

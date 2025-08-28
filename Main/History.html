@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - Dish Delight</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            background-color: #1b6453;
+            color: white;
+            padding: 15px 20px;
+            justify-content: space-between;
+        }
+
+        .header-title {
+            flex: 1;
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .menu-icon {
+            cursor: pointer;
+        }
+
+        .menu-icon i {
+            font-size: 24px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: -250px;
+            top: 0;
+            width: 250px;
+            height: 100%;
+            background: #222;
+            color: white;
+            transition: 0.3s;
+            padding-top: 20px;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 20px 0;
+        }
+
+        .sidebar ul li {
+            padding: 10px 20px;
+        }
+
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+
+        .sidebar ul li a:hover {
+            background: #444;
+        }
+
+        #close-sidebar {
+            background: #f5e6c8;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        /* History Section */
+        .history-container {
+            padding: 20px;
+        }
+
+        #search-bar {
+            padding: 10px;
+            width: 300px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .history-list {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .clear-btn {
+            background: #1b6453;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            margin-top: 10px;
+            display: block;
+            border-radius: 5px;
+        }
+
+        .clear-btn:hover {
+            background: #1b6453;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <ul>
+            <li><a href="../Main/Profile.html">Profile</a></li>
+            <li><a href="../Main/Home.html">Home</a></li>
+            <li><a href="../Main/Favorites.html">Favorites</a></li>
+            <li><a href="../Main/Settings.html">Settings</a></li>
+            <li><a href="Feedback.html">Feedback &amp; Contact</a></li>
+        </ul>
+        <button id="close-sidebar">Close</button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="menu-icon">
+            <i class="fas fa-thumbtack" id="hamburger-pin">&#9776</i>
+        </div>
+        <h1 class="header-title">History</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="history-container">
+        <input type="text" id="search-bar" placeholder="Search history..." onkeyup="filterHistory()">
+        <div class="history-list" id="history-list">
+            <!-- Watched videos will be listed here -->
+        </div>
+        <button class="clear-btn" onclick="clearHistory()">Clear History</button>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            loadHistory();
+
+            // Sidebar Toggle
+            document.getElementById("hamburger-pin").addEventListener("click", function () {
+                document.getElementById("sidebar").classList.toggle("active");
+            });
+
+            document.getElementById("close-sidebar").addEventListener("click", function () {
+                document.getElementById("sidebar").classList.remove("active");
+            });
+        });
+
+        // Load History from localStorage
+        function loadHistory() {
+            const historyList = document.getElementById("history-list");
+            historyList.innerHTML = ""; // Clear before loading
+
+            let history = JSON.parse(localStorage.getItem("watchHistory")) || [];
+            if (history.length === 0) {
+                historyList.innerHTML = "<p>No history found.</p>";
+                return;
+            }
+
+            history.forEach(video => {
+                let item = document.createElement("div");
+                item.classList.add("history-item");
+
+                let title = document.createElement("p");
+                title.textContent = video.title;
+
+                let date = document.createElement("small");
+                date.textContent = video.date;
+
+                item.appendChild(title);
+                item.appendChild(date);
+                historyList.appendChild(item);
+            });
+        }
+
+        // Filter History
+        function filterHistory() {
+            let query = document.getElementById("search-bar").value.toLowerCase();
+            let items = document.querySelectorAll(".history-item");
+
+            items.forEach(item => {
+                let title = item.querySelector("p").textContent.toLowerCase();
+                if (title.includes(query)) {
+                    item.style.display = "flex";
+                } else {
+                    item.style.display = "none";
+                }
+            });
+        }
+
+        // Clear History
+        function clearHistory() {
+            if (confirm("Are you sure you want to clear your history?")) {
+                localStorage.removeItem("watchHistory");
+                loadHistory();
+            }
+        }
+
+        // Function to Add Video to History (Call this when a video is watched)
+        function addToHistory(videoTitle) {
+            let history = JSON.parse(localStorage.getItem("watchHistory")) || [];
+            let newEntry = { title: videoTitle, date: new Date().toLocaleString() };
+
+            history.unshift(newEntry); // Add new item at the beginning
+            localStorage.setItem("watchHistory", JSON.stringify(history));
+
+            loadHistory(); // Reload history list
+        }
+    </script>
+
+</body>
+</html>

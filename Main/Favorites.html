@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorites - Dish Delight</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            background-color: #1b6453;
+            color: white;
+            padding: 15px 20px;
+            justify-content: space-between;
+        }
+
+        .header-title {
+            flex: 1;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .menu-btn {
+            font-size: 30px;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: -250px;
+            top: 0;
+            width: 250px;
+            height: 100%;
+            background-color: #2c3e50;
+            padding-top: 20px;
+            transition: left 0.3s ease-in-out;
+            color: white;
+        }
+        .sidebar.active {
+            left: 0;
+        }
+        .sidebar a {
+            display: block;
+            padding: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 22px;
+        }
+        .sidebar a:hover {
+            background-color: #34495e;
+        }
+        .close-btn {
+            display: block;
+            text-align: right;
+            padding: 10px;
+            cursor: pointer;
+            font-size: 30px;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 10px;
+            margin: 20px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        /* Recipe Grid */
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .recipe-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 10px;
+        }
+
+        .recipe-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar" id="sidebar">
+        <span class="close-btn" onclick="toggleSidebar()">&times;</span>
+        <ul class="sidebar-menu">
+            <li><a href="../Main/Profile.html">Profile</a></li>
+            <li><a href="../Main/Home.html">Home</a></li>
+            <li><a href="../Main/History.html">History</a></li>
+            <li><a href="../Main/Favorites.html">Favorites</a></li>
+            <li><a href="../Main/Settings.html">Settings</a></li>
+            <li><a href="../Main/Feedback.html">Feedback &amp; Contact</a></li>
+        </ul>
+    </div>
+
+    <header>
+        <span class="menu-btn" onclick="toggleSidebar()">&#9776;</span>
+        <h1 class="header-title">Favorites</h1>
+    </header>
+
+    <div class="container">
+        <input type="text" class="search-bar" id="search-bar" placeholder="Search your favorites...">
+        <div class="recipe-grid" id="recipe-grid">
+            <!-- Recipes will be loaded dynamically here -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const recipeGrid = document.getElementById("recipe-grid");
+            const searchBar = document.getElementById("search-bar");
+
+            const recipes = [
+                    { img: "../Images/Homemade Pasta.jpg", title: "Pasta Carbonara" },
+                    { img: "../Images/Avocado Toast.jpg", title: "Avocado Toast" },
+                    { img: "../Images/BerrySmoothie.jpg", title: "Berry Smoothie" },
+                    { img: "../Images/Chocolate Cake.jpg", title: "Chocolate Cake" },
+                    { img: "../Images/GrilledChicken.jpg", title: " Grilled Chicken"},
+                    { img: "../Images/VeganSalad.jpg", title: "Vegan Salad" },
+                ];
+
+
+            function displayRecipes(filter = "") {
+                recipeGrid.innerHTML = "";
+                recipes.forEach(recipe => {
+                    if (recipe.title.toLowerCase().includes(filter.toLowerCase())) {
+                        let card = document.createElement("div");
+                        card.classList.add("recipe-card");
+
+                        let img = document.createElement("img");
+                        img.src = recipe.img;
+                        img.alt = recipe.title;
+
+                        let title = document.createElement("h3");
+                        title.textContent = recipe.title;
+
+                        card.appendChild(img);
+                        card.appendChild(title);
+                        recipeGrid.appendChild(card);
+                    }
+                });
+            }
+
+            displayRecipes();
+
+            searchBar.addEventListener("input", () => {
+                displayRecipes(searchBar.value);
+            });
+        });
+
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("active");
+        }
+    </script>
+</body>
+</html>

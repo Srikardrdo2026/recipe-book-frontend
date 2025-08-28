@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback &amp; Contact - Dish Delight</title>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            background-color: #1b6453;
+            color: white;
+            padding: 15px;
+            justify-content: space-between;
+        }
+
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .menu-icon {
+            cursor: pointer;
+            font-size: 24px;
+            margin-left: 15px;
+        }
+
+        .header-title {
+            flex: 1;
+            text-align: center;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: -250px;
+            top: 0;
+            width: 250px;
+            height: 100%;
+            background: #222;
+            color: white;
+            transition: 0.3s ease-in-out;
+            padding-top: 20px;
+            z-index: 1000;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            font-size: 20px;
+            background: #333;
+        }
+
+        .sidebar-header .close-sidebar {
+            cursor: pointer;
+            font-size: 24px;
+            color: white;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 20px 0;
+        }
+
+        .sidebar-menu li {
+            padding: 10px 20px;
+        }
+
+        .sidebar-menu li a {
+            color: white;
+            text-decoration: none;
+            display: block;
+        }
+
+        .sidebar-menu li a:hover {
+            background: #444;
+        }
+
+        /* Feedback & Contact Form */
+        .container {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 50%;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #1b6453;
+            color: #f5e6c8;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1b6453;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span>Menu</span>
+            <i class="fas fa-times close-sidebar" id="close-sidebar">&#9776</i>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="Profile.html">Profile</a></li>
+            <li><a href="Home.html">Home</a></li>
+            <li><a href="History.html">History</a></li>
+            <li><a href="Favorites.html">Favorites</a></li>
+            <li><a href="Videos.html">Videos</a></li>
+            <li><a href="Settings.html">Settings</a></li>
+            <li><a href="Feedback.html">Feedback &amp; Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <i class="fas fa-bars menu-icon" id="menu-button"></i>
+        <h1 class="header-title">Feedback &amp; Contact</h1>
+    </header>
+
+    <!-- Feedback Form -->
+    <div class="container">
+        <h2>Feedback Form</h2>
+        <form id="feedbackForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" required>
+            
+            <label for="email">Email:</label>
+            <input type="email" id="email" required>
+            
+            <label for="message">Message:</label>
+            <textarea id="message" required></textarea>
+            
+            <button type="submit">Submit</button>
+        </form>
+        <p id="feedbackMessage"></p>
+    </div>
+    
+    <!-- Contact Info -->
+    <div class="container">
+        <h2>Contact Us</h2>
+        <p>Email: desihdelight@gmail.com</p>
+        <p>Phone: +91 8247515562</p>
+        <p>Address: Lane 1 Church Street, Bengaluru, Karnataka</p>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Sidebar Toggle
+            document.getElementById("menu-button").addEventListener("click", function () {
+                document.getElementById("sidebar").classList.add("active");
+            });
+
+            document.getElementById("close-sidebar").addEventListener("click", function () {
+                document.getElementById("sidebar").classList.remove("active");
+            });
+
+            // Feedback Form Submission
+            document.getElementById("feedbackForm").addEventListener("submit", function(event) {
+                event.preventDefault();
+                let name = document.getElementById("name").value;
+                let email = document.getElementById("email").value;
+                let message = document.getElementById("message").value;
+
+                if (name && email && message) {
+                    document.getElementById("feedbackMessage").innerText = "Thank you for your feedback!";
+                    this.reset();
+                } else {
+                    document.getElementById("feedbackMessage").innerText = "Please fill out all fields.";
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
